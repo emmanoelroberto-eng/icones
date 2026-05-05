@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERS NERI - Ícones para Destaques</title>
+    <!-- Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React e ReactDOM via CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel para compilar JSX no navegador -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Ícone customizado representando um Pórtico
+        const PorticoIcon = ({ size, strokeWidth = 1.5 }) => (
+            <svg 
+                width={size} 
+                height={size} 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth={strokeWidth} 
+                strokeLinecap="round" 
+                strokeLinejoin="round"
+            >
+                <rect x="5" y="8" width="3" height="12" />
+                <rect x="16" y="8" width="3" height="12" />
+                <rect x="4" y="4" width="16" height="4" />
+                <line x1="8" x2="8" y1="8" y2="20" />
+                <line x1="16" x2="16" y1="8" y2="20" />
+            </svg>
+        );
+
+        // Componente para renderizar ícones da biblioteca Lucide
+        const LucideIcon = ({ name, size, strokeWidth = 1.5 }) => {
+            const [iconSvg, setIconSvg] = useState('');
+
+            useEffect(() => {
+                // A biblioteca lucide global está disponível via CDN
+                if (window.lucide) {
+                    const icon = window.lucide.icons[name];
+                    if (icon) {
+                        const svg = window.lucide.createIcons({
+                            icons: { [name]: icon },
+                            attrs: {
+                                width: size,
+                                height: size,
+                                'stroke-width': strokeWidth,
+                                stroke: 'currentColor',
+                                fill: 'none'
+                            }
+                        });
+                    }
+                }
+            }, [name, size, strokeWidth]);
+
+            // Como o createIcons manipula o DOM, vamos usar uma abordagem de componente SVG manual para maior estabilidade no React CDN
+            const iconData = {
+                Home: "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10",
+                HardHat: "M2 10s1-3 10-3 10 3 10 3 M7 10v4 M17 10v4 M12 7V3 M2 10v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2",
+                PencilRuler: "m15 5 4 4 M13 7l4 4 M9 11l4 4 M5 19l10-10 M3 21l2-2 M9 3h1l7 7-1 1-7-7V3Z",
+                Droplets: "M7 16.3c2.2 0 4-1.8 4-4s-4-7-4-7-4 4.8-4 7 1.8 4 4 4Z M17 20.3c2.2 0 4-1.8 4-4s-4-7-4-7-4 4.8-4 7 1.8 4 4 4Z",
+                Zap: "M13 2L3 14h9l-1 8 10-12h-9l1-8z",
+                Database: "M12 5c-5.5 0-10 1.3-10 3s4.5 3 10 3 10-1.3 10-3-4.5-3-10-3z M2 12c0 1.7 4.5 3 10 3s10-1.3 10-3 M2 17c0 1.7 4.5 3 10 3s10-1.3 10-3",
+                Box: "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z",
+                Layers: "M12 2L2 7l10 5 10-5-10-5z M2 17l10 5 10-5 M2 12l10 5 10-5",
+                Hammer: "m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9 M17.64 15 22 10.64 M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L20.1 6 M2 22l.5-1.5 M11.5 12l1.5-1.5",
+                ClipboardList: "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2 M12 2v4 M8 4h8 M9 10h.01 M9 14h.01 M9 18h.01 M13 10h3 M13 14h3 M13 18h3",
+                Wrench: "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z",
+                ArrowRightLeft: "m16 3 4 4-4 4 M20 7H4 M8 21l-4-4 4-4 M4 17h16",
+                PackageCheck: "m16 16 2 2 4-4 M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14 M16.5 9.4 7.55 4.24 M3.29 7L12 12l8.71-5 M12 22V12",
+                CheckCircle: "M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4L12 14.01l-3-3",
+                MessageSquareQuote: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z M8 12h.01 M12 12h.01 M16 12h.01",
+                UserCheck: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M16 11l2 2 4-4",
+                Users: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
+                Handshake: "m11 17 2 2 4-4 M18 9l2 2-2 2 M6 9l-2 2 2 2 M12 3v18",
+                Lightbulb: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5 M9 18h6 M10 22h4",
+                Clock: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z M12 6v6l4 2",
+                Link: "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71",
+                Globe: "M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z M2 12h20 M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z",
+                Calendar: "M19 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z M16 2v4 M8 2v4 M3 10h18",
+                Phone: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z",
+                Plus: "M12 5v14 M5 12h14"
+            };
+
+            return (
+                <svg 
+                    width={size} 
+                    height={size} 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth={strokeWidth} 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                >
+                    <path d={iconData[name] || ""} />
+                </svg>
+            );
+        };
+
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('navy');
+
+            const brandColors = {
+                orange: '#F15A24',
+                navy: '#0B1B54', 
+                white: '#FFFFFF'
+            };
+
+            const iconSize = 48; 
+
+            const highlights = [
+                { id: 20, icon: <LucideIcon name="PencilRuler" size={iconSize} /> },
+                { id: 21, icon: <PorticoIcon size={iconSize} /> },
+                { id: 22, icon: <LucideIcon name="Droplets" size={iconSize} /> },
+                { id: 23, icon: <LucideIcon name="Zap" size={iconSize} /> },
+                { id: 24, icon: <LucideIcon name="Database" size={iconSize} /> },
+                { id: 25, icon: <LucideIcon name="Box" size={iconSize} /> },
+                { id: 13, icon: <LucideIcon name="Layers" size={iconSize} /> },
+                { id: 1, icon: <LucideIcon name="Home" size={iconSize} /> },
+                { id: 2, icon: <LucideIcon name="HardHat" size={iconSize} /> },
+                { id: 14, icon: <LucideIcon name="Hammer" size={iconSize} /> },
+                { id: 15, icon: <LucideIcon name="ClipboardList" size={iconSize} /> },
+                { id: 26, icon: <LucideIcon name="Wrench" size={iconSize} /> },
+                { id: 27, icon: <LucideIcon name="ArrowRightLeft" size={iconSize} /> },
+                { id: 28, icon: <LucideIcon name="PackageCheck" size={iconSize} /> },
+                { id: 7, icon: <LucideIcon name="CheckCircle" size={iconSize} /> },
+                { id: 11, icon: <LucideIcon name="MessageSquareQuote" size={iconSize} /> },
+                { id: 10, icon: <LucideIcon name="UserCheck" size={iconSize} /> },
+                { id: 4, icon: <LucideIcon name="Users" size={iconSize} /> },
+                { id: 9, icon: <LucideIcon name="Handshake" size={iconSize} /> },
+                { id: 29, icon: <LucideIcon name="Lightbulb" size={iconSize} /> },
+                { id: 30, icon: <LucideIcon name="Clock" size={iconSize} /> },
+                { id: 31, icon: <LucideIcon name="Link" size={iconSize} /> },
+                { id: 32, icon: <LucideIcon name="Globe" size={iconSize} /> },
+                { id: 12, icon: <LucideIcon name="Calendar" size={iconSize} /> },
+                { id: 5, icon: <LucideIcon name="Phone" size={iconSize} /> },
+                { id: 33, icon: <LucideIcon name="Plus" size={iconSize} /> },
+            ];
+
+            const getStyleParams = (styleName) => {
+                switch (styleName) {
+                    case 'orange':
+                        return { bg: brandColors.orange, icon: brandColors.white, border: brandColors.navy, borderWidth: '3px' };
+                    case 'navy':
+                        return { bg: brandColors.navy, icon: brandColors.white, border: brandColors.orange, borderWidth: '5.5px' };
+                    case 'white':
+                        return { bg: brandColors.white, icon: brandColors.navy, border: brandColors.orange, borderWidth: '2.5px' };
+                    default:
+                        return { bg: brandColors.orange, icon: brandColors.white, border: brandColors.navy, borderWidth: '3px' };
+                }
+            };
+
+            const currentStyle = getStyleParams(activeTab);
+
+            return (
+                <div className="min-h-screen p-4 md:p-12 text-[#0B1B54]">
+                    <div className="max-w-[1400px] mx-auto">
+                        <header className="mb-16 text-center">
+                            <h1 className="text-4xl font-black mb-2 uppercase tracking-tighter">ERS NERI</h1>
+                            <p className="text-gray-500 italic font-medium tracking-[0.2em] text-xs uppercase">Design Minimalista de Alta Precisão</p>
+                        </header>
+
+                        {/* Seletor de Estilo */}
+                        <div className="bg-white p-4 rounded-3xl shadow-sm mb-24 border border-gray-100 max-w-sm mx-auto">
+                            <div className="flex justify-center gap-2">
+                                {['orange', 'navy', 'white'].map((tab) => (
+                                    <button 
+                                        key={tab}
+                                        onClick={() => setActiveTab(tab)}
+                                        className={`flex-1 px-4 py-2 rounded-2xl text-[10px] uppercase font-bold transition-all ${activeTab === tab ? 'scale-105 shadow-md ring-1 ring-gray-200' : 'opacity-40 hover:opacity-100'}`}
+                                        style={{ 
+                                            backgroundColor: tab === 'orange' ? brandColors.orange : tab === 'navy' ? brandColors.navy : 'white',
+                                            color: tab === 'white' ? brandColors.navy : 'white'
+                                        }}
+                                    >
+                                        {tab}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Grid de Ícones */}
+                        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-x-12 gap-y-24 px-4 justify-items-center mb-32">
+                            {highlights.map((item, idx) => (
+                                <div key={idx} className="flex flex-col items-center group cursor-pointer">
+                                    <div 
+                                        className="w-24 h-24 sm:w-32 sm:h-32 rounded-full flex items-center justify-center transition-all duration-500 group-hover:scale-110 shadow-lg border-solid"
+                                        style={{ 
+                                            backgroundColor: currentStyle.bg, 
+                                            color: currentStyle.icon,
+                                            borderColor: currentStyle.border,
+                                            borderWidth: currentStyle.borderWidth
+                                        }}
+                                    >
+                                        {item.icon}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <footer className="mt-24 mb-12 text-center text-[10px] text-gray-400 uppercase tracking-[0.5em] font-bold">
+                            ERS NERI • ESTÉTICA TÉCNICA REFINADA
+                        </footer>
+                    </div>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
